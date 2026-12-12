@@ -24,6 +24,30 @@
           "value": "该命题在随矩参数移动的素数窗口中确定了素数平方主项，并给出适用于整个窗口的一致对数误差估计。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero contributes one. The lower prime cutoff is strict and the upper cutoff is inclusive. Both bounds on the width and the error tolerance are strict. A real threshold at least one suffices to restrict to positive parameters.",
+        "correspondence": {
+          "conclusion": "For each positive error tolerance there is a common real threshold beyond which the absolute difference between the two logarithms is strictly below that tolerance for every prime in the window.",
+          "correspondence": "The explicit upper bound for the window width expresses the positive tail slope gap. Eventual quantification over all real parameters is equivalent to eventual quantification over positive real parameters. The positive exponential scale gives exactly the original lower cutoff and the squared scale.",
+          "definitions": "The factor at index zero is one. Every positive natural index uses the stated rational factor. The local moment includes the reciprocal-prime prefactor and the infinite sum of real powers. The exponential scale is the one defined in the post.",
+          "hypotheses": "The real moment parameter tends to positive infinity. The positive window width is sufficiently small and fixed, and the real upper multiplier is any fixed number greater than two. The primes lie in the specified residue class and the moving window.",
+          "reviewer": "site-review-1B3Sjs07M-2DUjVkmvwBGkIVD87qfrzIHcmb3-9Vvk0",
+          "scope": "The proposition states the local limit posed by unkown. The final methodological follow-up concerns the same limit and is answered in the cited proof by the full-tail bound, the relative estimate for the square term, and the prefactor estimate.",
+          "source_statement": "MathOverflow question 516091, revision one, asks whether the logarithm of the full local moment has the stated uniform prime-square approximation and asks how to justify the logarithmic step."
+        },
+        "dependencies": "The frozen declaration imports Mathlib. The fixed Trureturing settlement proves summability and positivity, bounds the full infinite tail, establishes a two-sided logarithmic estimate, and gives a real majorant tending to zero uniformly in the prime.",
+        "domains": "The sum is indexed by all natural numbers, and the prime is a natural number cast to the reals for the factors and bounds. The moment parameter, exponent of the factor, window width, upper multiplier, error tolerance, and threshold are real.",
+        "evidence": {
+          "audit_sha256": "40056a1f3f150fe8a93a744c5f7d86952c3d504b5a2f6cfd4775669475cc48f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1e4f17cf655aa9b5e12b1caace60abdd2f09a25d77c6af18a1e444c3c70c0b5"
+        },
+        "nonvacuity": "The candidate tail slope is positive and strictly smaller than the main slope, so the width interval is nonempty. The dossier notes that arbitrarily large primes congruent to one modulo four give arbitrarily late window points when the main scale equals the prime.",
+        "preparer": "site-publication-3d7eec31a838b7b917d7814346e0cc204c3936bb",
+        "reviewer": "site-review-1B3Sjs07M-2DUjVkmvwBGkIVD87qfrzIHcmb3-9Vvk0",
+        "source_sha256": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad",
+        "target_digest": "a6ec97fa5799173259ccedfe072fe17797454cddf8bd7c3a7ad3af86fd01b057"
+      },
       "source": {
         "authors": [
           "unkown"
@@ -34,7 +58,7 @@
         "revision": "3d7eec31a838b7b917d7814346e0cc204c3936bb",
         "sha256": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6ec97fa5799173259ccedfe072fe17797454cddf8bd7c3a7ad3af86fd01b057"
     }
   }
