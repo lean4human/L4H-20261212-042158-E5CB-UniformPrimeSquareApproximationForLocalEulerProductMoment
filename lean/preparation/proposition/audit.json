@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The branch at index zero is explicitly one, and the rational expression takes over at index one.",
+      "clause": "local-factor",
+      "conclusion": "The two branches represent the original values of the local factor throughout the prime window.",
+      "definitions": "The zero branch returns one and the other branch uses the original numerator and denominator with the natural index cast to the reals.",
+      "dependencies": "The Lean term uses real arithmetic and the usual natural-to-real cast for the index.",
+      "hypotheses": "Primality in the enclosing statement ensures that the prime is at least two, so the denominator is positive for every positive index.",
+      "nonvacuity": "Both index branches occur for every admissible prime, and every positive index gives a positive real factor.",
+      "quantifiers": "The definition covers all natural indices for each prime used in the limit.",
+      "scope_and_credit": "The rational local factor and its value at zero are defined in the original post by unkown.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero term equals one, and the indices one and two and the entire tail are included.",
+      "clause": "full-local-moment",
+      "conclusion": "The expression is the full local moment whose logarithm occurs on the left side of the uniform limit.",
+      "definitions": "The numerator uses the real moment parameter as an exponent, and the denominator uses the natural index as an exponent. The sum has the reciprocal-prime prefactor.",
+      "dependencies": "Mathlib supplies the real power and infinite sum. The fixed proof verifies convergence by geometric comparison and establishes positivity before taking logarithms.",
+      "hypotheses": "Primality gives a prime greater than one, and the threshold can be chosen at least one so that the real moment parameter is positive.",
+      "nonvacuity": "The cited proof establishes summability on the relevant domain. The positive prefactor and the unit term imply strict positivity of the local moment.",
+      "quantifiers": "The term is evaluated at every sufficiently large real moment parameter and summed over all natural indices.",
+      "scope_and_credit": "The full infinite series and prefactor are the definitions in the original post by unkown.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same positive scale is used at both endpoints, including when the prime equals the scale.",
+      "clause": "prime-square-scale",
+      "conclusion": "Squaring the scale gives the exponential with twice the exponent, which appears in the comparison logarithm.",
+      "definitions": "The main constant equals half the natural logarithm of seven sixths, and the scale is the exponential of that constant times the moment parameter.",
+      "dependencies": "The correspondence uses the exponential multiplication law and the positive-base formula for real powers.",
+      "hypotheses": "Seven sixths is greater than one, making the main constant positive, and the exponential scale is positive at every real parameter.",
+      "nonvacuity": "The positive main constant makes the exponential scale grow to infinity with the real moment parameter.",
+      "quantifiers": "The constant is fixed once and defines the scale at every real moment parameter.",
+      "scope_and_credit": "The scale and prime-square comparison term come from the original post by unkown.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the lower cutoff is excluded, and a prime equal to the upper cutoff is included. The width interval is open at both ends.",
+      "clause": "admissible-prime-window",
+      "conclusion": "The real lower exponential cutoff and the upper multiple of the main exponential scale give the same prime window as the source.",
+      "definitions": "The auxiliary slope is one third of the logarithm of five fourths. The explicit width bound expresses that the lower-cutoff slope is greater than that auxiliary slope.",
+      "dependencies": "The positive-base real power law gives the lower exponential cutoff. The fixed proof certifies the strict gap between the slopes.",
+      "hypotheses": "The width is strictly positive and below the stated upper bound. The prime is congruent to one modulo four and lies between the stated moving bounds.",
+      "nonvacuity": "The auxiliary slope is strictly smaller than the positive main slope. Arbitrarily large primes in the required residue class fall inside the window at parameter values where the main scale equals the prime.",
+      "quantifiers": "Every admissible real width and every real upper multiplier greater than two are fixed before the error threshold. The natural prime is universally quantified after the real moment parameter.",
+      "scope_and_credit": "The moving window and congruence condition are due to unkown. The fixed Trureturing proof specifies the explicit auxiliary slope and sufficient width range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameters at the chosen threshold are included. The prime window keeps its strict lower and inclusive upper endpoints, and the comparator logarithm has a positive argument.",
+      "clause": "uniform-logarithmic-limit",
+      "conclusion": "The error is strictly below the tolerance across the full window, which expresses the stated uniform little-oh limit in the affirmative direction.",
+      "definitions": "The error is the absolute difference of the natural logarithm of the full moment and the natural logarithm of one plus the squared scale divided by the prime squared.",
+      "dependencies": "The fixed proof uses summability, a geometric bound for all indices from three onward, relative control of the square term, and the real limit of a prime-independent error bound.",
+      "hypotheses": "The error is tested under the fixed width, multiplier, primality, residue class and endpoint conditions. Enlarging the threshold to at least one supplies the positive real parameter of the source.",
+      "nonvacuity": "Arbitrarily late admissible window points exist. The proof establishes positivity of the true moment on the domain, so both logarithms have their usual real meanings.",
+      "quantifiers": "For each positive error tolerance there is a single real threshold for every real parameter at or beyond it and every prime satisfying the window hypotheses.",
+      "scope_and_credit": "This is the single local approximation asked by unkown. The same fixed Trureturing proof answers the follow-up about taking the logarithm by controlling the retained terms and prefactor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1e4f17cf655aa9b5e12b1caace60abdd2f09a25d77c6af18a1e444c3c70c0b5",
+  "repository": "lean4human/L4H-20261212-042158-E5CB-UniformPrimeSquareApproximationForLocalEulerProductMoment",
+  "reviewer_operation": "site-review-1B3Sjs07M-2DUjVkmvwBGkIVD87qfrzIHcmb3-9Vvk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final Question paragraph of the fixed MathOverflow revision refers to the single displayed uniform local limit. The frozen manuscript and Lean target preserve the local factor at zero and at positive indices, the entire series and its prefactor, the main scale, the original prime window and congruence class, and the real limit with one threshold per error tolerance. The explicit auxiliary slope gives a nonempty sufficient interval for the small positive width requested in the source. The second sentence asks how to justify the same limit. The cited settlement bounds the full tail and supplies the further uniform logarithmic control. The original question is credited to unkown and the complete affirmative proof is credited to Trureturing.",
+  "source_digest": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad",
+  "target_id": "proposition"
+}
