@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $e_p(0)=1$ and, for $a\\ge1$, define\n$$\ne_p(a)=\\frac{p+3a(p-1)}{2[p+a(p-1)]}.\n$$",
+      "id": "local-factor",
+      "lean_fragment": "  let factor (p : ℝ) (a : ℕ) : ℝ :=\n    if a = 0 then 1 else\n      (p + 3 * (a : ℝ) * (p - 1)) / (2 * (p + (a : ℝ) * (p - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let\n$$\nm_p(s)=\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{e_p(a)^s}{p^a},\n\\qquad c=\\frac12\\log(7/6),\\qquad P=e^{cs}.\n$$",
+      "id": "full-local-moment",
+      "lean_fragment": "  let localMoment (p s : ℝ) : ℝ :=\n    (1 - p⁻¹) * ∑' a : ℕ, (factor p a) ^ s / p ^ a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m_p(s)=\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{e_p(a)^s}{p^a},\n\\qquad c=\\frac12\\log(7/6),\\qquad P=e^{cs}.",
+      "id": "prime-square-scale",
+      "lean_fragment": "  let c : ℝ := Real.log (7 / 6) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $B>2$ and every sufficiently small fixed $\\delta>0$, does\n$$\n\\log m_p(s)=\\log\\left(1+\\frac{P^2}{p^2}\\right)+o(1)\n$$\nhold as $s\\to+\\infty$, uniformly over primes $p\\equiv1\\pmod4$ with $P^{1-\\delta}<p\\le BP$? The frozen target uses the explicit sufficient range $0<\\delta<1-c_3/c$, where $c_3=\\log(5/4)/3$. Uniformity means that, for each $\\varepsilon>0$, a single real threshold $S$ makes the absolute logarithmic error less than $\\varepsilon$ for all real $s\\ge S$ and all primes in that window.",
+      "id": "admissible-prime-window",
+      "lean_fragment": "  let c3 : ℝ := Real.log (5 / 4) / 3\n  ∀ δ : ℝ, 0 < δ → δ < 1 - c3 / c →\n  ∀ B : ℝ, 2 < B →\n  ∀ ε : ℝ, 0 < ε →\n  ∃ S : ℝ, ∀ s : ℝ, S ≤ s →\n    ∀ p : ℕ, p.Prime → p % 4 = 1 →\n      Real.exp ((1 - δ) * c * s) < p →\n      (p : ℝ) ≤ B * Real.exp (c * s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $B>2$ and every sufficiently small fixed $\\delta>0$, does\n$$\n\\log m_p(s)=\\log\\left(1+\\frac{P^2}{p^2}\\right)+o(1)\n$$\nhold as $s\\to+\\infty$, uniformly over primes $p\\equiv1\\pmod4$ with $P^{1-\\delta}<p\\le BP$? The frozen target uses the explicit sufficient range $0<\\delta<1-c_3/c$, where $c_3=\\log(5/4)/3$. Uniformity means that, for each $\\varepsilon>0$, a single real threshold $S$ makes the absolute logarithmic error less than $\\varepsilon$ for all real $s\\ge S$ and all primes in that window.",
+      "id": "uniform-logarithmic-limit",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε →\n  ∃ S : ℝ, ∀ s : ℝ, S ≤ s →\n    ∀ p : ℕ, p.Prime → p % 4 = 1 →\n      Real.exp ((1 - δ) * c * s) < p →\n      (p : ℝ) ≤ B * Real.exp (c * s) →\n      |Real.log (localMoment p s) -\n        Real.log (1 + Real.exp (2 * c * s) / (p : ℝ) ^ 2)| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d7eec31a838b7b917d7814346e0cc204c3936bb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the uniform limit with an explicit sufficient range for the window parameter. The cited proof bounds the complete tail, controls the square term by a relative estimate, and accounts for the prefactor and exponent-one term.",
+      "credit": "The MathOverflow user unkown posed the question and proposed the tail comparison in revision one of the post. Trureturing supplied the explicit sufficient range and the complete Lean proof of the local approximation.",
+      "motivation": "A random Euler product leads to a local moment whose square term can become large in a moving window of primes. The question asks for a uniform logarithmic approximation throughout that window.",
+      "statement": "Let $e_p(0)=1$ and, for $a\\ge1$, define\n$$\ne_p(a)=\\frac{p+3a(p-1)}{2[p+a(p-1)]}.\n$$\nLet\n$$\nm_p(s)=\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{e_p(a)^s}{p^a},\n\\qquad c=\\frac12\\log(7/6),\\qquad P=e^{cs}.\n$$\n\nFor every fixed $B>2$ and every sufficiently small fixed $\\delta>0$, does\n$$\n\\log m_p(s)=\\log\\left(1+\\frac{P^2}{p^2}\\right)+o(1)\n$$\nhold as $s\\to+\\infty$, uniformly over primes $p\\equiv1\\pmod4$ with $P^{1-\\delta}<p\\le BP$? The frozen target uses the explicit sufficient range $0<\\delta<1-c_3/c$, where $c_3=\\log(5/4)/3$. Uniformity means that, for each $\\varepsilon>0$, a single real threshold $S$ makes the absolute logarithmic error less than $\\varepsilon$ for all real $s\\ge S$ and all primes in that window.\n\nThe proposed approach uses $e_p(a)\\le g(a)=(3a+1)/(2(a+1))$ for positive integers $a$, a bound $\\log g(a)\\le c_3a$ for integers $a\\ge3$ with $c_3<c$, and the identity $e_p(1)=1-1/(4p-2)$. Explain whether the resulting bound on the full tail justifies the logarithmic approximation and what uniform estimates are needed for the retained terms and prefactor.\n\n> Question: Does this argument establish the stated uniform approximation? In particular, is the bound on the entire sum over $a\\ge3$ sufficient, or is additional uniform control required when taking logarithms of the local factors?\n\nOriginal question quoted verbatim from MathOverflow revision one by [unkown](https://mathoverflow.net/users/601209/unkown), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Fixed revision](https://mathoverflow.net/revisions/516091/1).",
+      "title": "Uniform prime-square approximation for the local Euler-product moment"
+    },
+    "zh": {
+      "contribution": "冻结命题给出窗口参数的显式充分范围并表述一致极限。所引证明控制完整尾项及平方项的相对误差，同时计入一次项和前因子的影响。",
+      "credit": "MathOverflow 用户 unkown 在原帖第一版提出问题并给出尾项比较思路。Trureturing 给出了参数的显式充分范围和完整的局部逼近 Lean 证明。",
+      "motivation": "随机欧拉乘积引出一个局部矩。随着矩参数增大，素数窗口随之移动，其中的素数平方项可能增长。原帖问整个窗口上的对数逼近是否一致成立。",
+      "statement": "令 $e_p(0)=1$，并对 $a\\ge1$ 定义\n$$\ne_p(a)=\\frac{p+3a(p-1)}{2[p+a(p-1)]}.\n$$\n令\n$$\nm_p(s)=\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{e_p(a)^s}{p^a},\n\\qquad c=\\frac12\\log(7/6),\\qquad P=e^{cs}.\n$$\n\n对每个固定的 $B>2$ 和每个充分小的固定 $\\delta>0$，当 $s\\to+\\infty$ 时，是否对满足 $p\\equiv1\\pmod4$ 及 $P^{1-\\delta}<p\\le BP$ 的素数 $p$ 一致成立\n$$\n\\log m_p(s)=\\log\\left(1+\\frac{P^2}{p^2}\\right)+o(1)?\n$$\n冻结命题采用充分小的一个显式范围 $0<\\delta<1-c_3/c$，其中 $c_3=\\log(5/4)/3$。一致性是指对每个 $\\varepsilon>0$ 可以取同一个实数阈值 $S$，使对所有实数 $s\\ge S$ 及窗口内的所有素数，对数误差的绝对值都小于 $\\varepsilon$。\n\n原帖拟在正整数 $a$ 上使用 $e_p(a)\\le g(a)=(3a+1)/(2(a+1))$，在整数 $a\\ge3$ 上使用 $\\log g(a)\\le c_3a$ 且 $c_3<c$，并利用恒等式 $e_p(1)=1-1/(4p-2)$。请说明由此得到的整个尾项界能否推出对数逼近，以及保留项与前因子需要怎样的一致估计。\n\n> 问题：这个论证能建立上述一致逼近吗？具体来说，对所有 $a\\ge3$ 项之和的估计是否足够，还是在对局部因子取对数时还需要额外的一致控制？\n\n引文译自 [unkown](https://mathoverflow.net/users/601209/unkown) 的 MathOverflow 原帖第一版。原文及译文采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[固定版本](https://mathoverflow.net/revisions/516091/1)。",
+      "title": "欧拉乘积局部矩的素数平方项一致逼近"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042158-E5CB-UniformPrimeSquareApproximationForLocalEulerProductMoment",
+  "review_scope": {
+    "boundary_cases": "The index zero contributes one. The lower prime cutoff is strict and the upper cutoff is inclusive. Both bounds on the width and the error tolerance are strict. A real threshold at least one suffices to restrict to positive parameters.",
+    "correspondence": {
+      "conclusion": "For each positive error tolerance there is a common real threshold beyond which the absolute difference between the two logarithms is strictly below that tolerance for every prime in the window.",
+      "correspondence": "The explicit upper bound for the window width expresses the positive tail slope gap. Eventual quantification over all real parameters is equivalent to eventual quantification over positive real parameters. The positive exponential scale gives exactly the original lower cutoff and the squared scale.",
+      "definitions": "The factor at index zero is one. Every positive natural index uses the stated rational factor. The local moment includes the reciprocal-prime prefactor and the infinite sum of real powers. The exponential scale is the one defined in the post.",
+      "hypotheses": "The real moment parameter tends to positive infinity. The positive window width is sufficiently small and fixed, and the real upper multiplier is any fixed number greater than two. The primes lie in the specified residue class and the moving window.",
+      "reviewer": "site-review-1B3Sjs07M-2DUjVkmvwBGkIVD87qfrzIHcmb3-9Vvk0",
+      "scope": "The proposition states the local limit posed by unkown. The final methodological follow-up concerns the same limit and is answered in the cited proof by the full-tail bound, the relative estimate for the square term, and the prefactor estimate.",
+      "source_statement": "MathOverflow question 516091, revision one, asks whether the logarithm of the full local moment has the stated uniform prime-square approximation and asks how to justify the logarithmic step."
+    },
+    "dependencies": "The frozen declaration imports Mathlib. The fixed Trureturing settlement proves summability and positivity, bounds the full infinite tail, establishes a two-sided logarithmic estimate, and gives a real majorant tending to zero uniformly in the prime.",
+    "domains": "The sum is indexed by all natural numbers, and the prime is a natural number cast to the reals for the factors and bounds. The moment parameter, exponent of the factor, window width, upper multiplier, error tolerance, and threshold are real.",
+    "nonvacuity": "The candidate tail slope is positive and strictly smaller than the main slope, so the width interval is nonempty. The dossier notes that arbitrarily large primes congruent to one modulo four give arbitrarily late window points when the main scale equals the prime.",
+    "preparer": "site-publication-3d7eec31a838b7b917d7814346e0cc204c3936bb",
+    "reviewer": "site-review-1B3Sjs07M-2DUjVkmvwBGkIVD87qfrzIHcmb3-9Vvk0",
+    "source_sha256": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad",
+    "target_digest": "a6ec97fa5799173259ccedfe072fe17797454cddf8bd7c3a7ad3af86fd01b057"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "unkown"
+    ],
+    "locator": "MathOverflow question 516091, revision one, final Question paragraph and the preceding definitions and proposed approach.",
+    "path": "README.md",
+    "prior_credit": "unkown posed the question and proposed the tail comparison. Trureturing supplies a complete Lean proof of the stated local approximation and the logarithmic estimate needed to justify it.",
+    "revision": "3d7eec31a838b7b917d7814346e0cc204c3936bb",
+    "sha256": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad"
+  },
+  "source_digest": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad",
+  "sources": {
+    "README.md": {
+      "sha256": "98040bcb3604c5e6ee35018196177374bd359fff089dd4b12316a84bb737efad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let factor (p : ℝ) (a : ℕ) : ℝ :=\n    if a = 0 then 1 else\n      (p + 3 * (a : ℝ) * (p - 1)) / (2 * (p + (a : ℝ) * (p - 1)))\n  let localMoment (p s : ℝ) : ℝ :=\n    (1 - p⁻¹) * ∑' a : ℕ, (factor p a) ^ s / p ^ a\n  let c : ℝ := Real.log (7 / 6) / 2\n  let c3 : ℝ := Real.log (5 / 4) / 3\n  ∀ δ : ℝ, 0 < δ → δ < 1 - c3 / c →\n  ∀ B : ℝ, 2 < B →\n  ∀ ε : ℝ, 0 < ε →\n  ∃ S : ℝ, ∀ s : ℝ, S ≤ s →\n    ∀ p : ℕ, p.Prime → p % 4 = 1 →\n      Real.exp ((1 - δ) * c * s) < p →\n      (p : ℝ) ≤ B * Real.exp (c * s) →\n      |Real.log (localMoment p s) -\n        Real.log (1 + Real.exp (2 * c * s) / (p : ℝ) ^ 2)| < ε\n",
+    "state": "preparing",
+    "target_digest": "a6ec97fa5799173259ccedfe072fe17797454cddf8bd7c3a7ad3af86fd01b057"
+  },
+  "target_id": "proposition"
+}
